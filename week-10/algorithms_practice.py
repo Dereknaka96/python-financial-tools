@@ -19,6 +19,8 @@ def find_duplicate_applications(applications):
     return list(duplicates)
 
 def ask_range(applications):
+    if not applications:
+        return None 
     top = applications[0]["ask"]
     bottom = applications[0]["ask"]
     for application in applications[1:]: 
@@ -69,5 +71,5 @@ if __name__ == "__main__":
     except KeyError:
         print(f"{name}: Not found")
 
-    print(len(build_index(applications)))
+
     
