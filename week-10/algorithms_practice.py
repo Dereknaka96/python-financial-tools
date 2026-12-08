@@ -65,7 +65,7 @@ if __name__ == "__main__":
     name = input("Company name: ").strip()
     try:
         app = index[name]
-        print(f"{app["name"]} | {app["sector"]} | {app["ask"]}")
+        print(f"{app['name']} | {app['sector']} | {app['ask']}")
     except KeyError:
         print(f"{name}: Not found")
 
