@@ -16,6 +16,7 @@ Finance professional (private debt, Master's in Corporate Finance) learning Pyth
 | 08 | Modules | report_writer.py |
 | 09 | OOP | portfolio_manager.py |
 | 10 | Algorithms | algorithms_practice.py |
+| 11 | Git & GitHub | This repository |
 
 ## Start here
 
