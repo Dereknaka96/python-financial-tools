@@ -1,6 +1,6 @@
 # Python Financial Tools
 
-Finance professional (private debt, Master's in Corporate Finance) learning Python to become a technical founder.
+Finance professional learning Python to build startups.
 
 ## What's inside
 
