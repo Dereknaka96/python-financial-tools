@@ -5,7 +5,6 @@ def to_number(text):
         return text
 
 def load_subsidiaries(path):
-
     try:
         with open(path, "r") as file: 
             lines = file.readlines()

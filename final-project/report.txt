@@ -1,0 +1,25 @@
+MONTHLY GROUP REPORT
+========================================
+
+1. CONSOLIDATED GROUP
+---------------  -----
+Revenue          4,000
+Operating costs  3,500
+EBITDA           500
+Debt             1,600
+EBITDA margin    12.5%
+Debt/EBITDA      3.2x
+---------------  -----
+
+2. BY CITY
+City         Revenue    EBITDA  Margin    Debt/EBITDA    Share
+---------  ---------  --------  --------  -------------  -------
+Madrid         2,000       300  15.0%     2.0x           50.0%
+Barcelona      1,000       150  15.0%     4.0x           25.0%
+Valencia         500       100  20.0%     1.0x           12.5%
+Sevilla          500       -50  -10.0%    N/A            12.5%
+
+3. RED FLAGS
+- Madrid concentration risk, 50% of group revenue (limit 40%)
+- Barcelona: high leverage, Debt/EBITDA 4.0x (limit 3X)
+- Sevilla: EBITDA is -50 with debt of 300
