@@ -20,4 +20,25 @@ def list_currencies():
         for code, currency in currencies.items():
             print(f"{code} - {currency}")
 
-list_currencies()
+
+def convert_amount():
+    base = input("Base currency (Abb): ").strip().upper()
+    target = input("Target currency (Abb): ").strip().upper()
+    try:
+        amount = float(input("Amount: "))
+    except ValueError:
+        print("The amount must be a number")
+        return
+
+    url = f"https://api.frankfurter.dev/v1/latest?base={base}&symbols={target}"
+    data = get_json(url)
+
+    if data is None:
+        print("Could not get the rate. Check the currency codes and try again.")
+    else:
+        result = amount * data["rates"][target]
+        print(f"FX date: {data["date"]}")
+        print(f"FX: {data["rates"][target]}")
+        print(f"Amount: {result:,.2f}")
+
+convert_amount()
