@@ -1,0 +1,23 @@
+body, h1, h2 {
+    background-color: antiquewhite;
+    font-style: italic;
+    color: darkgoldenrod;
+}
+
+.red-flag {
+    background-color: mistyrose;
+    color: darkred;
+}
+
+.healthy{
+    background-color: greenyellow;
+    color: darkgreen;
+}
+
+.card{
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 50px;
+    margin: 50px;
+}

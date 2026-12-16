@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register a subsidiary</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>Register a subsidiary</h1>
+
+    <form>
+        <p><label for="name">Company name:</label></p>
+        <input type="text" id="name" name="name" required>
+
+        <p><label for="city">Company city:</label></p>
+        <select id="city" name="city">
+            <option value="Madrid">Madrid</option>
+            <option value="Barcelona">Barcelona</option>
+            <option value="Valencia">Valencia</option>
+            <option value="Sevilla">Sevilla</option>
+            <option value="Coruña">Coruña</option>                
+        </select>
+
+        <p><label for="revenue">Company revenue: </label></p>
+        <input type="number" id="revenue" name="revenue" min="0" required>
+
+        <p><label for="operating_costs">Company operating costs: </label></p>
+        <input type="number" id="operating_costs" name="operating_costs" min="0" required>
+
+        <p><label for="debt">Company debt: </label></p>
+        <input type="number" id="debt" name="debt" min="0" required>
+        
+        <p><button type="submit">Register company</button></p>
+    </form>
+
+</body>
+</html>
