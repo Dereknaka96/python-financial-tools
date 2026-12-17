@@ -1,10 +1,24 @@
-body, h1, h2 {
+.card-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+body, h1, h2{
     background-color: antiquewhite;
     font-style: italic;
     color: darkgoldenrod;
 }
 
-.red-flag {
+.card{
+    background-color: white;
+    border: 1px solid lightgray;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 0px;
+}
+
+.red-flag{
     background-color: mistyrose;
     color: darkred;
 }
@@ -14,10 +28,21 @@ body, h1, h2 {
     color: darkgreen;
 }
 
-.card{
-    background-color: white;
-    border: 1px solid lightgray;
-    border-radius: 10px;
-    padding: 50px;
-    margin: 50px;
+.kpi-grid{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
 }
+
+.kpi-label{
+    font-size: 14px;
+    color: gray;
+}
+
+.kpi-value{
+    font-size: 32px;
+    font-weight: bold;
+}
+
+@media (max-width: 900px) {.card-grid, .kpi-grid{grid-template-columns: repeat(2, 1fr);}}
+@media (max-width: 600px) {.card-grid, .kpi-grid{grid-template-columns: 1fr;}}
