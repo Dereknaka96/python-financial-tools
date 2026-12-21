@@ -76,7 +76,7 @@ WHERE id = 8;
 
 -- 4c. Check the correction
 SELECT * FROM companies
-WHERE id = 8;
+WHERE id = 8;S
 
 
 -- ------------------------------------------------------------
