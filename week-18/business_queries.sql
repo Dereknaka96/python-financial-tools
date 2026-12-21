@@ -136,3 +136,131 @@ ORDER BY revenue DESC;
 -- 7b. In which cities do we have clients? Each one only once -> 7
 SELECT DISTINCT city FROM companies
 ORDER BY city;
+
+-- ============================================================
+-- Week 19: Intermediate SQL and relational database
+-- Database: business_platform
+-- Tables: sectors (7) <- companies (20) <- transactions (19)
+-- ⚠️ Run one query at a time with Ctrl + Enter (never Alt + X)
+-- ============================================================
+
+
+-- ------------------------------------------------------------
+-- 1. SUMMARISE: aggregate functions
+-- ------------------------------------------------------------
+
+-- 1a. How many companies are there? -> 20
+SELECT COUNT(*) FROM companies;
+
+-- 1b. Total debt of the portfolio -> 19,750
+SELECT SUM(debt) FROM companies;
+
+-- 1c. Average revenue -> 1,872.5
+SELECT AVG(revenue) FROM companies;
+
+
+-- ------------------------------------------------------------
+-- 2. GROUP: GROUP BY, AS, ROUND and HAVING
+-- ------------------------------------------------------------
+
+-- 2a. Total debt per city (Madrid first, 8,350)
+SELECT city, SUM(debt) AS total_debt
+FROM companies
+GROUP BY city
+ORDER BY total_debt DESC;
+
+-- 2b. Number of companies per city
+SELECT city, COUNT(*) AS num_companies
+FROM companies
+GROUP BY city;
+
+-- 2c. Average revenue per city, rounded to 1 decimal (Madrid first, 2,750)
+SELECT city, ROUND(AVG(revenue), 1) AS avg_revenue
+FROM companies
+GROUP BY city
+ORDER BY avg_revenue DESC;
+
+-- 2d. HAVING: cities with more than 2 companies -> Madrid, Barcelona, Valencia
+--     WHERE filters rows (each company) BEFORE grouping;
+--     HAVING filters groups (each pile) AFTER calculating the totals
+SELECT city, COUNT(*) AS num_companies
+FROM companies
+GROUP BY city
+HAVING COUNT(*) > 2;
+
+-- 2e. Cities with total revenue above 5,000 -> only Madrid
+SELECT city, SUM(revenue) AS total_revenue
+FROM companies
+GROUP BY city
+HAVING SUM(revenue) > 5000;
+
+-- 2f. Cities with average debt below 500 -> empty result
+--     (Málaga is exactly 500: an empty result is not an error)
+SELECT city, AVG(debt) AS avg_debt
+FROM companies
+GROUP BY city
+HAVING AVG(debt) < 500;
+
+
+-- ------------------------------------------------------------
+-- 3. SECTORS TABLE: the official catalogue
+-- ------------------------------------------------------------
+
+-- 3a. Create the catalogue (UNIQUE: a sector can't appear twice)
+CREATE TABLE sectors (
+    id   SERIAL PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+
+-- 3b. Fill in the 7 sectors
+INSERT INTO sectors (name)
+VALUES
+    ('Technology'),
+    ('Energy'),
+    ('Retail'),
+    ('Real Estate'),
+    ('Health'),
+    ('Industry'),
+    ('Services');
+
+-- 3c. Add the name tag to companies (foreign key)
+--     REFERENCES: the sector must exist in sectors
+ALTER TABLE companies
+ADD COLUMN sector_id INTEGER REFERENCES sectors(id);
+
+-- 3d. Assign each company its sector (IN = "any of these")
+UPDATE companies SET sector_id = 1 WHERE id IN (10, 16, 20);          -- Technology
+UPDATE companies SET sector_id = 2 WHERE id IN (12);                  -- Energy
+UPDATE companies SET sector_id = 3 WHERE id IN (13, 17, 23);          -- Retail
+UPDATE companies SET sector_id = 4 WHERE id IN (15, 21);              -- Real Estate
+UPDATE companies SET sector_id = 5 WHERE id IN (14, 24);              -- Health
+UPDATE companies SET sector_id = 6 WHERE id IN (9, 11, 19);           -- Industry
+UPDATE companies SET sector_id = 7 WHERE id IN (1, 6, 7, 8, 18, 22);  -- Services
+
+-- 3e. Check that no company is left without a sector -> 0 rows
+--     (IS NULL, never = NULL)
+SELECT * FROM companies
+WHERE sector_id IS NULL;
+
+
+-- ------------------------------------------------------------
+-- 4. JOIN: relate tables (SQL's VLOOKUP)
+-- ------------------------------------------------------------
+
+-- 4a. Each company with its sector name (c and s are table nicknames)
+--     JOIN doesn't change the tables: it builds a temporary report
+SELECT c.name AS company,
+       s.name AS sector
+FROM companies c
+JOIN sectors s ON c.sector_id = s.id;
+
+-- 4b. Total revenue per sector -> Services first (9,600);
+--     Industry and Health tied (3,600)
+SELECT s.name AS sector, SUM(c.revenue) AS total_revenue
+FROM companies c
+JOIN sectors s ON c.sector_id = s.id
+GROUP BY s.name
+ORDER BY total_revenue DESC;
+
+
+-- ------------------------------------
