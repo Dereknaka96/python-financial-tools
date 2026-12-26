@@ -8,3 +8,5 @@ class Company(Base):
     name: Mapped[str]
     city: Mapped[str]
     revenue: Mapped[float]
+    sector: Mapped[str | None]
+

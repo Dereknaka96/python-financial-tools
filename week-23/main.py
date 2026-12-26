@@ -1,10 +1,8 @@
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
-from database import engine, Base, SessionLocal
+from database import SessionLocal
 from models import Company
 from sqlalchemy import select
-
-Base.metadata.create_all(bind=engine)
 
 app = FastAPI()
 
